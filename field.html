@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="按场景逐步选择方案。定位权限、计算、部署和同步故障。">
+<title>选型与排障 · 行业 AI 解决方案库</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="book.css">
+</head>
+<body id="top" class="reader">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="index.html"><img src="mark.svg" width="35" height="35" alt="">行业 AI 解决方案库</a>
+  <nav id="menu" aria-label="主导航"><a href="index.html">产品介绍</a><a href="capabilities.html">行业洞悉</a><a href="cases.html">行业案例</a><a href="extensions.html">功能拓展</a></nav>
+  <button id="menuToggle" aria-label="切换导航" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main">
+<div class="book-head"><div class="wrap"><div class="eyebrow">现场手册</div><h1>先选对工具，再动手。</h1><p>从一个实际场景判断该用什么。遇到故障，可直接按现象查排障顺序。</p></div></div>
+  <div class="wrap reading"><aside class="contents"><nav aria-label="本页目录"><a href="#choose">方案决策树</a><a href="#options">七种工具对照</a><a href="#problems">失败与排障</a></nav></aside><article class="chapters"><section class="lesson-section" id="choose"><h2>从客户要做的动作开始</h2>
+<p>先选最影响方案的约束。一个项目可能用到多种工具，先定主路线，接口和协作能力按需要另评。</p><div id="picker"></div></section><section class="lesson-section" id="options"><h2>七种工具各自适合什么</h2>
+<details id="native"><summary>飞书原生功能</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>员工请假、报销流转或在云文档里共同确认日报。已有审批和文档权限能满足时直接配置。</dd></div><div><dt>权限与人审</dt><dd>请流程管理员确认发起人、审批人、可见范围和退回路径。试走提交、驳回、重提。</dd></div><div><dt>何时换方案</dt><dd>需要按记录关联、筛选和统计时转多维表格。财务入账仍由原系统和财务人员负责。</dd></div></dl></div></details>
+<details id="doubao"><summary>豆包工作</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>临时整理一次生产复盘，或从已授权的资料中找答案。电脑端新建任务后添加资料，先看来源再生成。</dd></div><div><dt>权限与人审</dt><dd>确认任务身份、文件授权和额度。由业务人员抽查原文、公式与输出。</dd></div><div><dt>何时换方案</dt><dd>一次性文件不承担多人持久保存。需要每日共同维护就转多维表格，复杂交互再看妙搭。</dd></div></dl></div></details>
+<details id="base"><summary>飞书多维表格 Base</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>维修登记、责任分派和状态跟进，以表单、视图和规则为主。可从表格右上角「问问豆包」辅助搭建。</dd></div><div><dt>权限与人审</dt><dd>需要建表、配置权限和工作流的权限。分别用录入人与主管身份验收。高风险动作先审批。</dd></div><div><dt>何时换方案</dt><dd>先检查当前租户的行列权限和自动化额度。复杂跨表事务或定制交互应评估妙搭或独立开发。</dd></div></dl></div></details>
+<details id="miaoda"><summary>飞书妙搭</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>两份导出要反复导入、追溯批次、恢复旧版，还需要独立的操作页面。日报课用它说明完整应用路线。</dd></div><div><dt>权限与人审</dt><dd>核实开发权限、运行资源、存储和发布范围。完整应用要单独测试角色隔离、重新登录和恢复。</dd></div><div><dt>何时换方案</dt><dd>仅看布局可做前端预览。若主数据来自其他系统，另评接口许可。无法满足部署隔离时转独立开发。</dd></div></dl></div></details>
+<details id="agent"><summary>AI 同事与自动化</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>多人反复问同一套制度，让有明确资料范围的 AI 同事起草答复。固定时点核数则用确定的流程规则。</dd></div><div><dt>权限与人审</dt><dd>管理员限定协作对象、知识范围和授权动作，先在沙箱试跑。对外答复、审批和写入须人工确认。</dd></div><div><dt>何时换方案</dt><dd>不让模型决定考核、诊疗或付款。流程需要外部权威记录时转只读接口验证。</dd></div></dl></div></details>
+<details id="api"><summary>API 系统集成</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>生产系统仍是唯一权威来源，日更文件满足不了约定时限。只在接口可用、授权明确时对接。</dd></div><div><dt>权限与人审</dt><dd>由系统方提供文档、沙箱、只读身份和频率限制。抽查分页、重放、失败恢复和审计记录。</dd></div><div><dt>何时换方案</dt><dd>没有接口不承诺自动同步。先谈授权导出，需变更源系统或包含复杂事务时另做专项开发。</dd></div></dl></div></details>
+<details id="custom"><summary>独立开发</summary><div class="fold"><dl class="pairs"><div><dt>适用场景</dt><dd>跨校区排课约束复杂、不能重复扣课，或客户要求专有部署，现成工具不能满足。</dd></div><div><dt>权限与人审</dt><dd>先确认接口、基础设施、运维团队和预算。由客户批准技术验证、数据隔离、备份和恢复演练。</dd></div><div><dt>何时换方案</dt><dd>低频报表不必走重开发。拿不到权限或测试环境先停在可行性阶段，缩小范围或保留原系统。</dd></div></dl></div></details><p class="fine">操作依据可查<a href="howto.html#base">多维表格侧栏</a>、<a href="daily.html#fullapp">妙搭完整应用</a>、<a href="path.html#agent">AI 同事</a>和<a href="path.html#api">开放平台文档</a>。按钮和权益按实际版本与租户核实。</p></section><section class="lesson-section" id="problems"><h2>出错后，先保住正确结果</h2>
+<p>以下是虚构故障演练。先记录环境、时间、操作和预期，再判断影响。涉及权限、敏感数据或自动写入时优先停用和上报，禁止用真实客户记录试错。</p><details id="access"><summary>飞书表能打开，豆包却读不到</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>用测试身份直接打开目标表，查企业和账号，再确认用的是个人授权、应用身份还是 AI 同事身份。逐项比对文档共享范围、应用只读权限、表和字段限制。</dd></div><div><dt>判断依据</dt><dd>人也打不开，先由所有者核查分享范围。人能打开而程序被拒，再查调用身份和资源授权。登录成功不说明拥有目标表的权限。</dd></div><div><dt>恢复与升级</dt><dd>暂停读取，退回虚构 CSV。请管理员只补必需范围，重试一张表并测试范围外用户仍被拒。禁止借用管理员账号或公开链接。</dd></div></dl></div></details><details id="numbers"><summary>字段错位、金额或比例不对</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>冻结当前批次，核对文件名、列名和单位，再查唯一键、空值、业务日和关联行数。最后复算分子与分母。</dd></div><div><dt>判断依据</dt><dd>日报出现 6,800 件，先查是否把 A、B 加在一起。稼动率错了，核对是否误用明细停机分钟反推。</dd></div><div><dt>恢复与升级</dt><dd>撤下错误结果，恢复上次正确快照。让数据负责人确认字段映射，在副本里重跑 P1 至 P4，业务复核后再更新。</dd></div></dl></div></details><details id="runtime"><summary>预览正常，别人打开却不能用</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>对照访问地址与发布版本，用获准的普通测试身份重现。先查可用范围，再查是否只生成了前端，最后按时间检查服务端日志和数据保存。</dd></div><div><dt>判断依据</dt><dd>只有开发者能开，优先看角色和发布范围。刷新后记录消失，核查持久化与真实保存结果。页面可点不能证明请求成功。</dd></div><div><dt>恢复与升级</dt><dd>暂停扩大范围并回到旧入口。请应用负责人核查配置，必要时重做完整应用。在两个身份下重跑 U1、U2，关闭后重新打开再验。</dd></div></dl></div></details><details id="legacy"><summary>旧系统没有开放 API</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>请系统所有者确认版本、许可、导出、计划报表和厂商支持。先用一份合规的虚构导出验证字段和时间范围。</dd></div><div><dt>判断依据</dt><dd>能定期导出就评估文件更新。没有接口也无授权导出，当前方案无法持续取数。</dd></div><div><dt>恢复与升级</dt><dd>保留人工原表，明确文件责任人和最晚到数时间。由客户与厂商评估正式接入。未批准前不抓取后台、不共享账号、不承诺实时。</dd></div></dl></div></details><details id="stale"><summary>数据没有更新，日志却说成功</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>先查源表是否新增，再比对页面的业务日期、批次和最后成功时间。区分快照与在线连接。在线任务分别检查触发、执行、分页和读取范围。</dd></div><div><dt>判断依据</dt><dd>源表已变化而浏览器只更新时间，可能仅是页面刷新。任务成功但行数为零，先查筛选日期、时区、权限和分页。</dd></div><div><dt>恢复与升级</dt><dd>保留上次成功批次并标过期，告知主管先看原表。暂停异常任务，由数据员补一份核准快照。管理员修复后重放同一批，确认行数、日期、总量和去重都正确。</dd></div></dl></div></details><details id="duplicate"><summary>重复发送、越权或误写风险</summary><div class="fold"><dl class="pairs"><div><dt>按顺序查</dt><dd>立即停用相关自动任务和写入，限制访问，保全脱敏记录并通知客户管理员。记录发生时间、受影响对象、批次和变更范围。</dd></div><div><dt>判断依据</dt><dd>比较触发次数、执行次数与实际记录，查批次键、重试和审批状态。不要在未核清影响前反复重放。</dd></div><div><dt>恢复与升级</dt><dd>由业务责任人确认影响与补偿清单，管理员按批准方案恢复。在沙箱验证重复触发只处理一次、未授权请求被拒，经复核再决定是否恢复。</dd></div></dl></div></details><p>提工单时附上版本号、批次、脱敏错误信息、影响范围、临时办法和下次更新时间。不要放口令、访问令牌或个人资料。<a href="delivery.html#form-handover">查看交接工单模板</a>。</p></section></article></div>
+</main>
+<footer class="quiet"><div class="wrap"><a href="path.html#resources">FDE 实操与交付资料</a></div></footer>
+<script src="common.js"></script>
+<script src="picker.js"></script>
+</body></html>

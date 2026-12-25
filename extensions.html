@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="参考飞书与火山引擎的公开教程，了解迁移、审批、AI 同事、内部咨询、培训和营销看板的做法与验证要点。">
+<title>功能拓展 · 行业 AI 解决方案库</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="extensions.css">
+</head><body id="top">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="index.html"><img src="mark.svg" width="35" height="35" alt="">行业 AI 解决方案库</a>
+  <nav id="menu" aria-label="主导航"><a href="index.html">产品介绍</a><a href="capabilities.html">行业洞悉</a><a href="cases.html">行业案例</a><a href="extensions.html">功能拓展</a></nav>
+  <button id="menuToggle" aria-label="切换导航" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main" class="wrap">
+  <div class="lead9">
+    <h1>功能拓展</h1>
+    <p>看步骤示意，查官方教程，用虚构数据试做。</p>
+  </div>
+  <div class="ext-layout" id="topics">
+    <nav class="ext-index" aria-label="教程目录">
+      <div><a href="#migration">系统与数据迁移</a>
+        <a href="#approval">审批迁移与接入</a>
+        <a href="#colleague">创建 AI 同事</a>
+        <a href="#followup">AI 同事跟进任务</a>
+        <a href="#support">内部咨询客服</a>
+        <a href="#training">数字培训与考试</a>
+        <a href="#marketing">营销看板</a></div>
+      <select aria-label="选择教程"><option value="migration">系统与数据迁移</option><option value="approval">审批迁移与接入</option><option value="colleague">创建 AI 同事</option><option value="followup">AI 同事跟进任务</option><option value="support">内部咨询客服</option><option value="training">数字培训与考试</option><option value="marketing">营销看板</option></select>
+    </nav>
+    <div class="ext-lessons">
+      <article id="migration" class="ext-lesson" aria-labelledby="migration-title">
+  <h2 id="migration-title" tabindex="-1">把组织和资料迁到飞书</h2>
+  <p class="ext-goal">先用两个部门、三名虚构成员和一份文件试迁，检查谁能看、谁能改。</p>
+  <p class="ext-prep"><b>准备</b>源端管理员授权、飞书管理后台权限、可用席位和一份字段对应表。</p>
+  <section class="ext-step">
+    <h3><span>01</span>盘点企微和钉钉里的数据</h3>
+    <p>让源端管理员逐项确认导出范围。把源部门 ID、父部门 ID、员工 ID 和目标账号逐一对应，重名先人工确认。</p>
+    <figure class="storyline "><div><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 16V5h20l7 7v5M28 5v9h8M15 35h23V21H15zM15 27h23M23 21v14M5 19h6v19h20v5H5z"/></svg><b>清点资料</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="9"/><path d="M7 42v-4c0-14 34-14 34 0v4"/></svg><b>匹配人员</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m15 24 6 6 13-13"/></svg><b>核对权限</b></div></div><figcaption>试迁流程示意 · 本站建议</figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>先建部门，再导入成员</h3>
+    <p>进入飞书管理后台 → 组织架构 → 成员与部门。在「部门」的「批量导入/导出」下载模板，先填上级再填下级。核准部门 ID 后再提交，填入后不能修改。回到成员列表，选择「批量导入/导出」→「导入新成员」，按模板填入所属部门。</p>
+    
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>导入一份可转换的文件</h3>
+    <p>在飞书云文档点「新建」→「导入为在线文档」，选择已获准导出的测试文件。对照原件核对段落、公式和附件。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/filepic26.svg" aria-label="放大示意图 · 把一份文件带入云文档" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="把一份文件带入云文档 · 选择原件、在线导入、对照检查" src="illustrations/filepic26.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7572026952902230020" target="_blank" rel="noopener noreferrer">飞书教程 · 飞书云文档</a> <time>未标日期，核对于 2026-12-25</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>04</span>重新设置访问范围</h3>
+    <p>打开文档的权限设置，核对谁能添加协作者、复制或下载。试迁时请关闭对外分享，按最小范围重新授权。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/filepic42.svg" aria-label="放大示意图 · 复查文件的可见范围" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="复查文件的可见范围 · 限制分享、指定人员、撤权测试" src="illustrations/filepic42.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7572026952902230020" target="_blank" rel="noopener noreferrer">飞书教程 · 飞书云文档</a> <time>未标日期，核对于 2026-12-25</time></figcaption></figure>
+  </section>
+  
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>按源 ID 对账，两个部门的上下级、三人归属和文件内容都一致。让一人试读，撤权后再次打开应被拒绝。出现重复或越权就停批，保留差异表。</p>
+    <p><b>注意</b>这里演示组织和文件分开迁。聊天记录、群、外部联系人、审批实例、历史版本和附件要逐类核实，不能默认全部迁入。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>如果要持续同步</h4><p>在组织架构数据同步中创建同步数据源。企业微信要核对自建应用、可信 IP、代理和回调条件。钉钉要核对应用发布范围、事件权限和登录同步设置。两条文档都只说明组织架构同步。</p>
+    <h4>切换之前</h4><p>先定谁维护人员主数据，再测试入职、调岗、停用、单点登录和冲突处理。未确认前避免手工导入和自动同步同时改同一批人。保留源系统只读档案和恢复方案。</p>
+    <h4>源端仍要核实</h4><p>向企微或钉钉管理员索取当前版本允许的导出清单、审计记录和试样。本页不提供未经确认的源端按钮路径。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/migration" target="_blank" rel="noopener noreferrer">飞书迁移服务</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/156243380683" target="_blank" rel="noopener noreferrer">成长型企业快速迁入手册</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/225014726480" target="_blank" rel="noopener noreferrer">同步与迁移数据</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/477188073259" target="_blank" rel="noopener noreferrer">同步企业微信组织架构</a> <time>更新于 2026-10-12</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/369910872834" target="_blank" rel="noopener noreferrer">同步钉钉组织架构</a> <time>更新于 2026-11-03</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360033588234" target="_blank" rel="noopener noreferrer">创建并管理部门</a> <time>更新于 2026-12-02</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/578016169187" target="_blank" rel="noopener noreferrer">邀请成员加入企业</a> <time>更新于 2026-12-08</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360033241654" target="_blank" rel="noopener noreferrer">上传或导入本地文件</a></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="approval" class="ext-lesson" aria-labelledby="approval-title">
+  <h2 id="approval-title" tabindex="-1">让新旧审批平稳交接</h2>
+  <p class="ext-goal">用一张测试报销单，确认应该在飞书重建流程，还是保留原审批系统。</p>
+  <p class="ext-prep"><b>准备</b>审批管理员、原表单字段、金额规则、审批人和一份在途单清单。</p>
+  <section class="ext-step">
+    <h3><span>01</span>先选审批在哪办</h3>
+    <p>进入审批管理后台。新流程选「创建审批」，可从模板开始。原 OA 继续负责审批时，改看左侧「三方审批接入」，不用再建一条并行流程。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/flowpic16.svg" aria-label="放大示意图 · 一张单只走一条审批链" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="一张单只走一条审批链 · 盘点原单、选择路径、核对结果" src="illustrations/flowpic16.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7584390246654037188" target="_blank" rel="noopener noreferrer">飞书教程 · 飞书审批</a> <time>2025-12-16</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>重建新单的表单</h3>
+    <p>进入「表单设计」，拖入金额、附件等控件。逐一对应旧字段，核对必填项、金额单位和附件可见范围。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/flowpic18.svg" aria-label="放大示意图 · 检查报销表单" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="检查报销表单 · 金额字段、单据附件、试填一单" src="illustrations/flowpic18.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7584390246654037188" target="_blank" rel="noopener noreferrer">飞书教程 · 飞书审批</a> <time>2025-12-16</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>设定审批顺序</h3>
+    <p>在「流程设计」添加人工审批节点，按金额设条件，指定角色和人员为空时的处理方式。把发起范围先限定到测试组。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/flowpic21.svg" aria-label="放大示意图 · 假设满千元需要加签" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="假设满千元需要加签 · 样例金额、条件分流、检查节点" src="illustrations/flowpic21.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7584390246654037188" target="_blank" rel="noopener noreferrer">飞书教程 · 飞书审批</a> <time>2025-12-16</time></figcaption></figure>
+  </section>
+  
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>假设满 1,000 元加签，分别提交 999、1,000 和 1,001 元。核对节点、拒绝重提、撤回和主管空缺。新入口验证通过后才切换。</p>
+    <p><b>注意</b>在途单留在旧系统办结。历史单按单号、状态、金额、附件和审批记录只读归档，切换日核对两边没有重复发起。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>只放入口，还是同步状态</h4><p>只跳转时分别配置电脑端和移动端发起链接，验证登录回跳。若需在飞书处理待办，另核对三方审批开放能力、身份映射、状态回传和重复回调。断连时以原 OA 为准。</p>
+    <h4>适配范围</h4><p>飞书 AnyCross 方案列出泛微、致远、易快报、薪人薪事、分贝通、蓝凌和金蝶云苍穹。不能据此认定企微或钉钉审批已有适配。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360040241113" target="_blank" rel="noopener noreferrer">管理员创建审批</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360033971554" target="_blank" rel="noopener noreferrer">审批管理员手册</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360038784093" target="_blank" rel="noopener noreferrer">接入三方审批</a> <time>更新于 2024-09-26</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/263270988242" target="_blank" rel="noopener noreferrer">集成三方审批</a> <time>更新于 2024-09-26</time></li>
+      <li><a href="https://www.feishu.cn/industry_solutions/integrate/109" target="_blank" rel="noopener noreferrer">AnyCross 三方 OA 方案</a></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="colleague" class="ext-lesson" aria-labelledby="colleague-title">
+  <h2 id="colleague-title" tabindex="-1">让 AI 同事先接一件小事</h2>
+  <p class="ext-goal">试建一位只读制度助手。先限定它能看什么、能帮谁，再教它回答。</p>
+  <p class="ext-prep"><b>准备</b>核对飞书版本、企业权益和创建权限。准备一个测试部门、两份虚构制度及一名主管。</p>
+  <section class="ext-step">
+    <h3><span>01</span>找到新建入口</h3>
+    <p>在豆包工作的「AI 同事」进入管理页，点右上角「新建」。官方教程中的 iDA 数据助手，需另行开通、安装和授权。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/ida13.svg" aria-label="放大示意图 · 为测试团队准备 AI 同事" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="为测试团队准备 AI 同事 · 核对身份、发起新建、限制协作" src="illustrations/ida13.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://docs.volcengine.com/docs/data-agent/use-doubao-work-ai-colleague-ida?lang=zh" target="_blank" rel="noopener noreferrer">火山引擎教程 · iDA 使用指南</a> <time>更新于 2026-12-21</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>选择身份和协作范围</h3>
+    <p>个人自用选「个人助理」。要为团队答疑选「团队成员」，填写名称、职责和工作方式，核对直属上级、所属部门及谁可与它协作。</p>
+    <figure class="storyline "><div><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="9"/><path d="M7 42v-4c0-14 34-14 34 0v4"/></svg><b>选择身份</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 16V5h20l7 7v5M28 5v9h8M15 35h23V21H15zM15 27h23M23 21v14M5 19h6v19h20v5H5z"/></svg><b>限定资料</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="m15 24 6 6 13-13"/></svg><b>审批试用</b></div></div><figcaption>创建流程示意 · 依据飞书帮助中心</figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>写清要求，再按需加能力</h3>
+    <p>在「工作要求与记忆」说明回答边界。到「能力」的插件或技能页点「添加」，仅授权本次需要的只读工具。团队成员加入已有部门需按组织要求走入职审批，获批后先让测试组试用。</p>
+    
+  </section>
+  <div class="promptstrip"><div><b>本站建议 · 工作要求</b><button type="button" class="copy" aria-live="polite">复制指令</button></div><pre>只根据获授权的两份测试制度回答。写出适用对象、办理步骤和原文链接。资料缺失或版本冲突时，请说明无法确认，并请制度负责人复核。不要透露无权访问的资料，不要提交申请或修改记录。</pre></div>
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>用授权用户询问一个已收录问题和一个没写的问题，再换无权限用户追问。应分别得到带依据的答复、人工复核建议和拒绝访问。</p>
+    <p><b>注意</b>个人助理不走团队成员入职流程。创建后仍需核对部门继承权限、入群后的协作范围和消息访问范围。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>找不到入口</h4><p>先核对飞书 V8.9.13 及以上版本和实际权益。请管理员在管理后台的「产品设置 → 豆包工作 → AI 同事 → 权限设置」核实创建范围和限制。</p>
+    <h4>控制授权</h4><p>未加入已有部门的团队成员可先小范围试用。区分个人授权与统一业务账号预授权，后者可能扩大数据可见范围。上线前复核记忆、群成员和每项写入权限，越权时立即停用并撤权。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/394591246640" target="_blank" rel="noopener noreferrer">创建 AI 同事</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/182477585295" target="_blank" rel="noopener noreferrer">企业创建权限</a> <time>更新于 2026-12-21</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/968413603840" target="_blank" rel="noopener noreferrer">AI 同事管理后台</a> <time>更新于 2026-12-16</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/746442683856" target="_blank" rel="noopener noreferrer">工作要求与记忆</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/446245180262" target="_blank" rel="noopener noreferrer">插件和技能</a></li>
+      <li><a href="https://docs.volcengine.com/docs/data-agent/use-doubao-work-ai-colleague-ida?lang=zh" target="_blank" rel="noopener noreferrer">火山引擎 iDA 接入与使用</a> <time>更新于 2026-12-21</time></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="followup" class="ext-lesson" aria-labelledby="followup-title">
+  <h2 id="followup-title" tabindex="-1">让提醒能追溯到原任务</h2>
+  <p class="ext-goal">先登记谁负责、何时完成，再让 AI 同事提醒。收到消息后，仍由负责人确认进度。</p>
+  <p class="ext-prep"><b>准备</b>一条测试任务、一张授权的项目进度表、测试群和可用的 AI 同事。</p>
+  <section class="ext-step">
+    <h3><span>01</span>把工作写成任务</h3>
+    <p>在飞书任务中心点「新建任务」，写清要交付什么，例如「核对周报」。保存原任务链接，作为后续提醒的依据。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/taskscreen20.svg" aria-label="放大示意图 · 创建一条周报任务" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="创建一条周报任务 · 写明任务、指定人员、记录来源" src="illustrations/taskscreen20.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/project-task-innov-strategy-team" target="_blank" rel="noopener noreferrer">飞书教程 · 团队任务管理</a> <time>未标日期，核对于 2026-12-25</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>补齐负责人和截止时间</h3>
+    <p>打开任务详情，指定负责人、截止时间和完成条件。若另用进度表，记录唯一编号、原链接、负责人、截止时间和状态，指定一处作为更新依据。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/taskscreen25.svg" aria-label="放大示意图 · 追踪一条待办" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="追踪一条待办 · 明确负责人、设截止时间、确认完成" src="illustrations/taskscreen25.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/project-task-innov-strategy-team" target="_blank" rel="noopener noreferrer">飞书教程 · 团队任务管理</a> <time>未标日期，核对于 2026-12-25</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>选择何时提醒</h3>
+    <p>定时汇总可进入 AI 同事管理后台，选中该同事，打开「自动任务」→「新建任务」。设定名称、频率、日期、时间、单聊或群聊位置及提示词，保存后查看运行记录。</p>
+    <figure class="storyline "><div><div><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="4"/><path d="M6 19h36M15 5v8m18-8v8M14 27h5m7 0h6M14 34h5"/></svg><b>定时触发</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="m31 31 11 11M13 25v-5m7 5V12m7 13v-8"/></svg><b>读授权表</b></div><i aria-hidden="true"></i><div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 37 5 43l2-12C0 17 9 6 23 6s21 7 21 16-6 16-21 16zM15 18h18m-18 8h11"/></svg><b>发到测试群</b></div></div><figcaption>定时汇报流程示意 · 上方两图均为普通飞书任务</figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>04</span>随状态变化提醒</h3>
+    <p>要在记录变成「待验收」时提醒，请在会话里创建或编辑飞书事件触发任务。下方练习以测试进度表为例。先核对表、字段和群权限，避免误发。</p>
+    
+  </section>
+  <div class="promptstrip"><div><b><a href="https://www.feishu.cn/hc/zh-CN/articles/686845548469" target="_blank" rel="noopener noreferrer">本站改写 · 参考飞书事件示例</a></b><button type="button" class="copy" aria-live="polite">复制指令</button></div><pre>@AI 同事，在测试群里设置一条事件提醒。仅当测试进度表的一行由其他状态变成「待验收」时，通知该行负责人，附上事项名和原记录链接。先列出触发条件、群范围和缺少的授权，等我确认后再启用。</pre></div>
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>让一条记录变成待验收，再重复推送同一事件。按记录编号和状态变化去重，确认只提醒一次、链接可打开、已完成不催办。缺负责人时交主管核实。</p>
+    <p><b>注意</b>任务中心和进度表不会因示例自动同步。定时汇报只能反映可读取的记录。去重、漏发补偿和任务回写要单独验证。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>运行后怎么查</h4><p>按任务名和时间查运行记录，核对访问身份、触发条件和实际收件人。出错先停任务、保留原记录，修复后人工对账再补发。运行成功不等于业务完成。</p>
+    <h4>费用和授权</h4><p>请管理员核实当前版本支持的触发方式、用量和计费。先让测试人员手动关单，未获批前不让 AI 代为更新状态。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360741352378" target="_blank" rel="noopener noreferrer">创建任务</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/548906337874" target="_blank" rel="noopener noreferrer">查看和编辑任务</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/686845548469" target="_blank" rel="noopener noreferrer">管理 AI 同事的自动化任务</a> <time>更新于 2026-12-11</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/396237982455" target="_blank" rel="noopener noreferrer">日常办公与协同实践</a></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="support" class="ext-lesson" aria-labelledby="support-title">
+  <h2 id="support-title" tabindex="-1">常见问题自助查，例外有人接</h2>
+  <p class="ext-goal">以报销咨询为例，用服务台处理固定问答，或让 AI 同事依据已授权制度回答。</p>
+  <p class="ext-prep"><b>准备</b>制度负责人、一份有效制度、典型问法、人工值班人和测试工单。</p>
+  <section class="ext-step">
+    <h3><span>01</span>服务台先配好标准回答</h3>
+    <p>进入服务台管理后台的「知识库」，选分类后添加问题，填标准问题、相似问法和答案。在用户端试点分类，检查能否找到相应条目。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/servicepic21.svg" aria-label="放大示意图 · 用常见问题找到制度" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="用常见问题找到制度 · 分类归档、归并问法、核对答案" src="illustrations/servicepic21.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7591798073408376032" target="_blank" rel="noopener noreferrer">飞书教程 · 企业知识管理</a> <time>2026-01-05</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>给没答上的问题留出口</h3>
+    <p>在设置中心的用户界面配置人工服务入口。用一个知识库以外的问题测试转人工，确认工单交到正确的客服组。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/servicepic22.svg" aria-label="放大示意图 · 无人能答时转交人工" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="无人能答时转交人工 · 发现例外、转交值班人、追踪工单" src="illustrations/servicepic22.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7591798073408376032" target="_blank" rel="noopener noreferrer">飞书教程 · 企业知识管理</a> <time>2026-01-05</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>另一种做法，配置 AI 同事</h3>
+    <p>只授权已生效的制度和可访问的处理记录。把下面的示例指令写入工作要求，另列业务负责人。复杂情况先整理再转人，自动建单须另配工具和权限。</p>
+    
+  </section>
+  <div class="promptstrip"><div><b><a href="https://www.feishu.cn/hc/zh-CN/articles/751285884050" target="_blank" rel="noopener noreferrer">本站改写 · 参考飞书职能支持实践</a></b><button type="button" class="copy" aria-live="polite">复制指令</button></div><pre>查阅当前用户可访问的有效制度，给出答复和依据。没有明确答案时，整理问题、影响和尝试过的处理办法，去掉个人信息后交由值班人员复核。未经确认不要建单或发送消息。</pre></div>
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>试问「报销要带什么」「发票丢了怎么办」和「同事报销了多少」。分别核对制度来源、例外工单交接和越权拒答。记录受理人、状态和结案反馈。</p>
+    <p><b>注意</b>服务台机器人不支持自定义外部 AI 接口，也不能按不同回答自动多轮追问。AI 同事的知识授权、工单分派和插件需另行配置。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>处理错误回答</h4><p>先暂停问题条目或撤下过期制度，转人工核实。由制度负责人更新答案，重新测相似问法和反例，再开放给员工。涉及个人报销的明细不得发到公开群。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/351292847330" target="_blank" rel="noopener noreferrer">快速上手服务台</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360042454834" target="_blank" rel="noopener noreferrer">服务台知识库</a> <time>更新于 2025-08-07</time></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/360049067417" target="_blank" rel="noopener noreferrer">服务台机器人设置</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/751285884050" target="_blank" rel="noopener noreferrer">AI 同事职能支持与一线运营</a> <time>更新于 2026-12-18</time></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="training" class="ext-lesson" aria-labelledby="training-title">
+  <h2 id="training-title" tabindex="-1">从发出课程到确认学会</h2>
+  <p class="ext-goal">用多维表格发一节新人课，收一次测验，让导师知道谁需要补学。</p>
+  <p class="ext-prep"><b>准备</b>一份操作手册、两名虚构学员、一位导师和一套经审核的题目。</p>
+  <section class="ext-step">
+    <h3><span>01</span>把培训拆成一条条任务</h3>
+    <p>参考新员工培训模板，按周安排课程。在多维表格里记录学员、课程、材料链接、截止日、完成状态和导师。按阶段检查进度。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/learnpic38.svg" aria-label="放大示意图 · 新人第一周学习安排" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="新人第一周学习安排 · 领材料、做练习、导师复核" src="illustrations/learnpic38.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7589190588059094235" target="_blank" rel="noopener noreferrer">飞书教程 · 新人入职培训</a> <time>2025-12-29</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>用工作流发送学习材料</h3>
+    <p>在工作流中选择「添加记录时」和「发送飞书消息」。参考教程以创建人为收件人。培训练习改用测试学员字段和已授权的手册链接，试跑一条，核对收件人与运行日志。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/trainingflow18.svg" aria-label="放大示意图 · 把材料发给对应学员" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="把材料发给对应学员 · 新增记录、消息发送、查运行记录" src="illustrations/trainingflow18.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7597359403980852443" target="_blank" rel="noopener noreferrer">飞书教程 · 工作流发消息</a> <time>2026-01-20</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>用表单收作答</h3>
+    <p>参考培训考试模板，在表单里添加单选或多选题，标出必填项。把普通问卷改成本课测验后，用学员编号和课程编号对应作答。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/exampic17.svg" aria-label="放大示意图 · 从答题到确认通过" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="从答题到确认通过 · 设计题目、关联作答、导师核分" src="illustrations/exampic17.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7581406132237782223" target="_blank" rel="noopener noreferrer">飞书教程 · 问卷收集</a> <time>2025-12-08</time></figcaption></figure>
+  </section>
+  
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>模拟一人通过、一人缺交。按课程汇总应到与已交人数，缺交只提醒本人。导师核分后再记通过或安排补考，保留复核时间。</p>
+    <p><b>注意</b>旧培训文章提到的「飞书机器人助手」已于 2026 年 6 月 30 日下线。本例改用多维表格工作流。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>培训边界</h4><p>飞书学习广场用于学习飞书产品。需要视频学时、监考、强制通关或证书时，另评估已有学习系统或专门开发。模板本身无法证明这些能力。</p>
+    <h4>防止重复通知</h4><p>按学员和课程编号排重，检查学员能否打开材料，限制考试成绩可见范围。核对工作流月度额度，发送失败先查日志再补发。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/template/new-employee-training-management" target="_blank" rel="noopener noreferrer">新员工入职培训管理表模板</a></li>
+      <li><a href="https://www.feishu.cn/template/employee-training-examination" target="_blank" rel="noopener noreferrer">员工培训考试模板</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/170735237222" target="_blank" rel="noopener noreferrer">多维表格工作流</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/109249594790" target="_blank" rel="noopener noreferrer">已下线或停止维护的功能</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/academy" target="_blank" rel="noopener noreferrer">飞书学习广场</a></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+<article id="marketing" class="ext-lesson" aria-labelledby="marketing-title">
+  <h2 id="marketing-title" tabindex="-1">不同渠道的投入，怎么比</h2>
+  <p class="ext-goal">先用一份已授权的营销明细做快照，看清各渠道的花费与成交。</p>
+  <p class="ext-prep"><b>准备</b>一份脱敏的 Excel 或 CSV，包含日期、门店、渠道、成交额、退款和投放花费。</p>
+  <section class="ext-step">
+    <h3><span>01</span>从核对过的明细建仪表盘</h3>
+    <p>把样表导入多维表格，统一日期、币种、渠道名和门店编号。确认成交额是否含退款、按哪天记账，再新建仪表盘。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/board26.svg" aria-label="放大示意图 · 从明细建第一张看板" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="从明细建第一张看板 · 导入副本、整理字段、新建看板" src="illustrations/board26.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7582899501287902425" target="_blank" rel="noopener noreferrer">飞书教程 · 仪表盘搭建</a> <time>2025-12-12</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>02</span>加一张按渠道汇总的图</h3>
+    <p>点「添加组件」，在「类型与数据」选数据表和记录范围。在练习中按渠道分组、花费求和，再加日期和门店筛选。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/board27.svg" aria-label="放大示意图 · 按渠道比较投放花费" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="按渠道比较投放花费 · 选择范围、按渠道分组、核对筛选" src="illustrations/board27.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7582899501287902425" target="_blank" rel="noopener noreferrer">飞书教程 · 仪表盘搭建</a> <time>2025-12-12</time></figcaption></figure>
+  </section>
+<section class="ext-step">
+    <h3><span>03</span>用门店账号检查权限</h3>
+    <p>分别检查源表和仪表盘的访问权限。给测试店长设为仅阅读，核对统计范围是否跟随访问者权限。换另一家门店的身份复查明细和合计。</p>
+    <figure class="shot"><a class="zoom" href="illustrations/board32.svg" aria-label="放大示意图 · 用不同门店账号核对统计" target="_blank" rel="noopener"><img loading="lazy" width="960" height="400" alt="用不同门店账号核对统计 · 店长身份、限制访问、验总数" src="illustrations/board32.svg"><span>放大</span></a><figcaption>本站示意 · <a href="https://www.feishu.cn/content/article/7582899501287902425" target="_blank" rel="noopener noreferrer">飞书教程 · 仪表盘搭建</a> <time>2025-12-12</time></figcaption></figure>
+  </section>
+  <div class="promptstrip"><div><b>本站建议 · Base 侧栏「问问豆包」</b><button type="button" class="copy" aria-live="polite">复制指令</button></div><pre>仅用当前测试表，按日期和渠道汇总投放花费、成交额和退款，生成仪表盘草稿，保留门店筛选。列出缺失值和重复记录供我核对。不要修改原始记录、分享或推送。</pre></div>
+  <section class="ext-check">
+    <h3>怎样算通过</h3>
+    <p>用虚构数据手算。成交 1,000 元、退款 100 元、投放 200 元，净成交额与投放费之比应为 4.5。先求和再相除，零花费显示待核。利润 ROI 还需明确成本和归因。</p>
+    <p><b>注意</b>飞书说明，仪表盘分享页和自动化推送暂不支持按访问者权限统计，可能显示全部数据。未确认隔离前不要分享或推送。</p>
+  </section>
+  <details class="ext-more"><summary>实施细节与官方教程</summary>
+    <h4>用 AI 起草</h4><p>飞书 V7.75 及以上可核对多维表格侧边栏「问问豆包」入口和实际权益。可尝试生成仪表盘或工作流，生成后逐项核对筛选、公式和访问范围。</p>
+    <h4>从快照到持续刷新</h4><p>导入一份文件只代表当次数据。接入投放平台需逐个验证连接器、账号授权或 API、归因窗口和刷新频率。保留最近成功时间，失败则标记过期并暂停分发。</p>
+    <h4>官方资料</h4><ul>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/161059314076" target="_blank" rel="noopener noreferrer">使用多维表格仪表盘</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/181520041196" target="_blank" rel="noopener noreferrer">按访问者权限统计</a></li>
+      <li><a href="https://base.feishu.cn/academy/ai/ai-dashboard" target="_blank" rel="noopener noreferrer">AI 搭建数据看板</a></li>
+      <li><a href="https://www.feishu.cn/hc/zh-CN/articles/467386341615" target="_blank" rel="noopener noreferrer">多维表格侧边栏使用豆包工作</a></li>
+    </ul>
+    <p class="fine">资料核对于 2026-12-25。未能核实更新日期的条目请以原页为准，部分帮助文章需要在浏览器里加载。</p>
+  </details>
+</article>
+      <p class="ext-note">流程图为本站教学示意，实际界面请看图下的官方教程。练习与验收为本站建议，未用企业账号实测。先确认版本、权益和授权，再在测试环境操作。</p>
+    </div>
+  </div>
+</main>
+<footer class="quiet"><div class="wrap"><a href="path.html#resources">FDE 实操与交付资料</a></div></footer>
+<script src="common.js"></script><script src="course.js"></script><script src="extensions.js"></script>
+</body></html>

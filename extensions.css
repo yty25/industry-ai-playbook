@@ -1,0 +1,65 @@
+/* The tutorial is a single reading column with a persistent local index. */
+.ext-layout{display:grid;grid-template-columns:minmax(185px,21%) minmax(0,1fr);gap:7%;align-items:start;border-top:1px solid var(--line);padding:48px 0 88px}
+.ext-index{position:sticky;top:calc(var(--mast) + 26px);max-height:calc(100dvh - var(--mast) - 44px);overflow-y:auto}
+.ext-index a{color:var(--muted);display:block;padding:11px 10px 11px 22px;border-left:2px solid var(--line);line-height:1.6}
+.ext-index a:hover,.ext-index a[aria-current]{color:var(--accent)}
+.ext-index a[aria-current]{font-weight:600;border-color:currentColor}
+.ext-index a:focus-visible{outline-offset:-3px}
+.ext-index select{display:none}
+.ext-lessons{max-width:802px;min-width:0}
+.ext-lesson{scroll-margin-top:22px}
+.ext-lesson+.ext-lesson{margin-top:64px}
+.enhanced .ext-lesson+.ext-lesson{margin-top:0}
+.ext-lesson h2{font-size:clamp(1.75rem,2.8vw,2.38rem);letter-spacing:-.035em}
+.ext-lesson h2:focus{outline:none}
+.ext-goal{margin-top:13px;font-size:1.13rem;line-height:1.8}
+.ext-prep{margin-top:20px;color:var(--muted);font-size:.96rem;line-height:1.85}
+.ext-prep b,.ext-check b{margin-right:.85em}
+.ext-step,.ext-check{margin-top:44px}
+.ext-step h3,.ext-check h3{font-size:clamp(1.15rem,1.9vw,1.46rem);line-height:1.5}
+.ext-step h3{display:flex;gap:13px;align-items:baseline}
+.ext-step h3 span{color:var(--accent);font-size:.87em;font-variant-numeric:tabular-nums}
+.ext-step p,.ext-check p,.ext-more p{margin-top:10px;line-height:1.9}
+.ext-step .storyline{margin:28px auto 0;background:var(--cloud);border-radius:18px;padding:30px 5% 19px}
+.ext-step .storyline figcaption{margin-top:16px}
+.ext-step .shot{margin:24px auto 0}
+.ext-step .zoom span{color:var(--accent);padding-right:0;background:transparent}
+.ext-step figcaption{padding-right:52px}
+.ext-step time,.ext-more time{font-size:.82rem;color:var(--fine);display:inline-block}
+.ext-step time{margin-left:5px}
+.ext-check{border-top:1px solid var(--line);padding-top:32px}
+.ext-more{margin:30px 0 0;border-block:1px solid var(--line);background:transparent;border-radius:0;padding:0}
+.ext-more>summary{padding:19px 0;color:var(--ink);font-size:1.04rem;font-weight:600}
+.ext-more h4{margin-top:22px;font-size:1rem}
+.ext-more p{font-size:.96rem}
+.ext-more ul{list-style:none;padding:0;margin:10px 0 20px}
+.ext-more li{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;padding:6px 0;font-size:.96rem;margin:0}
+.ext-more .fine{font-size:.85rem;margin:16px 0 20px}
+.ext-more a:hover,.ext-lesson .promptstrip a:hover{text-decoration:underline}
+.ext-note{font-size:.85rem;line-height:1.8;color:var(--fine);margin-top:24px}
+@media(max-width:880px){
+  .ext-layout{display:block;padding:0 0 56px}
+  .ext-index{position:static;overflow:visible;max-height:none;background:white;padding:12px 0}
+  .enhanced .ext-index{position:sticky;top:var(--mast);z-index:3;border-bottom:1px solid var(--line)}
+  .enhanced .ext-index>div{display:none}
+  .enhanced .ext-index select{display:block;width:100%;height:46px;padding-block:7px;font-weight:550}
+  .ext-lessons{margin-top:24px}
+  .ext-lesson{scroll-margin-top:80px}
+  .ext-lesson :is(.zoom,.copy,summary,a){scroll-margin-top:78px}
+  .ext-goal{font-size:1.03rem}
+  .ext-step,.ext-check{margin-top:34px}
+  .ext-step h3{gap:10px}
+  .ext-step .storyline{padding:24px 3% 14px}
+  .ext-step .storyline b{font-size:.85rem}
+  .ext-step .storyline svg{width:32px;height:32px}
+  .ext-step .storyline i{top:16px}
+  .ext-step time{display:block;margin-left:0}
+  .ext-step .shot{margin-top:19px}
+  .ext-step .zoom span{bottom:-41px}
+  .ext-check{padding-top:25px}
+}
+@media(max-width:480px){
+  .ext-lesson h2{font-size:1.56rem}
+  .ext-step .storyline b{font-size:.8rem}
+}
+@media(max-height:450px) and (max-width:880px){.enhanced .ext-index{position:static}}

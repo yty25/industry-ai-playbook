@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从资料检索和数据处理入门，按项目需要选学应用生成、AI 同事、自动化与只读集成。">
+<title>FDE 实操与交付资料 · 学习路线</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="book.css">
+</head>
+<body id="top" class="reader">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="index.html"><img src="mark.svg" width="35" height="35" alt="">行业 AI 解决方案库</a>
+  <nav id="menu" aria-label="主导航"><a href="index.html">产品介绍</a><a href="capabilities.html">行业洞悉</a><a href="cases.html">行业案例</a><a href="extensions.html">功能拓展</a></nav>
+  <button id="menuToggle" aria-label="切换导航" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main">
+<div class="book-head" id="resources"><div class="wrap">
+<p class="eyebrow">资料库</p><h1>FDE 实操与交付资料</h1>
+<p>按当前工作选资料，或往下看完整学习路线。</p>
+<nav class="resource-map" aria-label="实操与交付资料目录">
+<div><b>实操学习</b><a href="howto.html">界面图解与跟做课</a><a href="daily.html">生产日报实战</a><a href="advanced.html">进阶案例与模拟附录</a></div>
+<div><b>交付工具</b><a href="delivery.html">客户交付流程</a><a href="delivery.html#templates">可下载模板</a></div>
+<div><b>选型排障</b><a href="field.html">工具选型</a><a href="field.html#problems">故障排查</a></div>
+<div><b>旧系统迁移</b><a href="education.html">教育迁移研究</a><a href="capabilities.html#migration">企微与钉钉迁移</a></div>
+</nav></div></div>
+<div class="wrap path-lead"><h2>学习路线</h2><p>先学会核对，再选技术。先完成检索和数据处理。要让团队反复使用就学应用，要定期跟进就学协作，只有跨系统取数时才需要接口。</p></div>
+<div class="wrap reading"><aside class="contents"><nav aria-label="本页目录"><a href="#find">信息检索</a><a href="#data">数据处理</a><a href="#build">应用生成</a><a href="#agent">AI 同事与自动化</a><a href="#api">API 系统集成</a></nav></aside><article class="chapters"><p class="provenance"><b>第一次做 FDE？</b>　你的工作是和客户一起把需求变成能操作、能验收、有人维护的工具。赶着做第一个项目，可以直接跟做<a href="daily.html">生产日报</a>。</p><section class="lesson-section" id="find"><h2>信息检索 · 先找对资料</h2>
+<p>先会打开文档和判断来源。学完能把客户一句话变成一份可追溯的资料清单。</p><ol><li>解压<a href="practice/mfg-report.zip" download>生产日报样本</a>，用文件名、表头和日期说明各自用途。先读包里的说明，再打开两张 CSV。</li><li>在<a href="howto.html#materials">豆包工作新任务</a>添加两张表。若已有授权练习空间，也可指定「企业知识」下的测试文档，让它给出来源。</li><li>要求引用一个样本中没有的“设备维修表”。逐一核对候选表，确认缺失来源没有被编造。</li></ol>
+<details><summary>查看练习指令</summary><div class="fold"><div class="promptstrip"><div><b>检索练习</b><button class="copy" aria-live="polite">复制指令</button></div><pre>只从我指定的虚构资料中找班次明细、车间日汇总和设备维修表。列出每个候选的文件名或链接、关键字段、覆盖日期及用途。未找到的资料明确说明，不补写。</pre></div></div></details>
+<p class="checkpoint"><b>过关标准</b>两份来源能打开，能指出哪一张算日报，缺少的维修表明确标出。</p></section><section class="lesson-section" id="data"><h2>数据处理 · 算出能核对的数字</h2>
+<p>先弄清每一行代表什么。学完能把业务定义写成公式，识别重复、缺失和零分母。</p>
+<ol><li>给明细和汇总分别划出唯一键。统计日期范围，确认明细所属车间。</li><li>取 1 月 4 日，先加总分子和分母，再求比率。到<a href="daily.html#verify">复算练习</a>核对结果。</li><li>切到 5 日，再把计划改成零。分别写下该显示什么，哪些数据必须让业务方补充。</li></ol>
+<p class="checkpoint"><b>过关标准</b>产量和三项比例都能追到源表。能说明为什么缺明细和零产量是两回事。</p>
+<p>只需一次分析时，到这里就能交一份带出处的报告。还可用<a href="howto.html#lesson-data">部门预算练习</a>换一组数据再试。</p></section><section class="lesson-section" id="build"><h2>应用生成 · 让别人也能操作</h2>
+<p>适合每天都要做同一件事的团队。前提是字段规则确定、角色明确，且知道怎样复算结果。</p>
+<ol><li>列出谁看、谁改、谁审批。用<a href="field.html#choose">选型问题</a>判断是否只需表单和视图。</li><li>按<a href="daily.html#build">日报搭建计划</a>生成第一版。在测试范围内把日期切换两次，检查明细和状态。</li><li>重新打开，再换只读身份。留下保存成功和拒绝导入的证据。没有对应权限就注明未测。</li></ol>
+<p class="checkpoint"><b>过关标准</b>能演示正常、失败和恢复三条操作路径，并分清原型、测试版、正式版。</p></section><section class="lesson-section" id="agent"><h2>AI 同事及自动化 · 只让它做获准的事</h2>
+<p>这条分支适合多人反复提问或固定时间检查。先准备已审核的规则、测试身份和人工接手人，不要求先搭应用。</p>
+<h3>练习一　让 AI 同事回答规则问题</h3>
+<p>在已有管理权限的测试空间，使用团队成员类型的 AI 同事。请管理员在管理后台限定协作范围和飞书协作方式，关闭不需要的跨群检索和外部联系。只给一份虚构日报口径说明，用测试身份提问。</p>
+<div class="promptstrip"><div><b>规定回答边界</b><button class="copy" aria-live="polite">复制指令</button></div><pre>仅依据测试日报规则回答，并指明原文位置。若有人问“昨日为什么停机”，先查有无经确认的停机说明。没有证据就说需要班组长核实。你只起草答复，不发群消息，不修改业务表。</pre></div>
+<p>用“稼动率怎么算”“停机是谁的责任”“请直接群发”三问验证。期望分别为引用公式、转人工、拒绝发送。无权益时在纸上写出这三组预期，不能登记为线上通过。</p>
+<h3>练习二　把重复检查交给规则</h3>
+<p>在独立的测试多维表格里准备日期、批次、状态、待核原因。设计一条规则，当状态变成“待核”时，在测试范围内生成一份待确认草稿，不直接发给客户。先核对权限和可用动作。无隔离条件时只检查配置草案。</p>
+<p>分别试一次正常批次、一次异常批次、同一异常批次重放一次。按批次去重。检查运行日志后停用测试规则。若任务依赖定制应用代码，另看<a href="daily.html#automation">妙搭自动化图解</a>。</p>
+<p class="checkpoint"><b>过关标准</b>有来源的问题能回答，没依据的交给人。异常只产生一份草稿，真实外发为零。</p>
+<p class="fine">官方资料　<a href="https://www.feishu.cn/hc/zh-CN/articles/288418353257" target="_blank" rel="noopener noreferrer">AI 同事协作范围</a> · <a href="https://www.feishu.cn/hc/zh-CN/articles/724368377144" target="_blank" rel="noopener noreferrer">协作方式</a> · <a href="https://www.feishu.cn/hc/zh-CN/articles/949255360693" target="_blank" rel="noopener noreferrer">Base 工作流与自动化排查</a></p></section><section class="lesson-section" id="api"><h2>系统集成 · 验证一条只读链路</h2>
+<p>只有当文件导入满足不了更新时限，且系统方提供了文档和测试授权，才进入接口验证。先理解业务唯一键、分页和授权身份。无需先学 AI 同事。</p>
+<p><a download="read-only.json" href="practice/read-only.json">下载离线接口练习 JSON</a>。这是一份虚构的分页响应，使用通用教学字段。练习不发网络请求，也不需要凭证。</p>
+<ol><li>先读 <code>pages</code> 第一页，两条记录只有 1,760 件。看到还有下一页就不能宣布完整。</li><li>根据 <code>next</code> 对照第二页，用记录编号去重。再按日期、班次和产线核对业务键。算一遍四行的合计。</li><li>把相同记录重复返回一次，检查结果是否稳定。若同一个编号的值冲突，隔离异常，等待数据负责人确认。</li><li>模拟第二页失败。保留上一完整批次，不推进同步位置。访问被拒时停下检查授权，限流时按文档延后并限制重试次数。只在全部页面成功后更新成功时间。</li></ol>
+<details><summary>参考答案与正式联调前的准备</summary><div class="fold"><p>两页共 5 条返回，其中 1 条重放，去重后 4 条、合计 3,400 件。第二页失败时，不能用第一页的 1,760 件覆盖上一批。将故障时间、最后成功批次和脱敏错误码交给系统方。</p><p>正式对接先确定用户或应用身份、只读授权、资源范围、分页参数、调用限额、增量字段与删除处理。用客户批准的测试应用和测试表读取一页，核对实际字段后再试完整分页。凭证由服务端保管。写回须另行审批，具备人工确认、去重、日志和恢复办法。</p><p><a href="https://open.feishu.cn/document/server-docs/docs/bitable-v1/app-table-record/list" target="_blank" rel="noopener noreferrer">飞书开放平台 · 记录列表</a> · <a href="https://www.feishu.cn/hc/zh-CN/articles/455824553396" target="_blank" rel="noopener noreferrer">应用权限审核</a></p></div></details>
+<p class="checkpoint"><b>过关标准</b>能识别少页、重复、权限拒绝和限流，能说明何时保留旧批次。离线通过仅说明你掌握了核对方法。</p></section><div class="continue"><p>把学到的能力用到下一个需求</p><a href="field.html" class="primary">选择合适的工具</a></div></article></div>
+</main>
+<footer class="quiet"><div class="wrap"><a href="path.html#resources">FDE 实操与交付资料</a></div></footer>
+<script type="application/json" id="offlinePages">{
+  "description": "虚构的离线分页响应，来自生产日报练习 A 表，不是任何供应商的真实接口格式。",
+  "pages": [
+    {
+      "page": "first",
+      "items": [
+        {
+          "id": "R1",
+          "date": "2027-01-04",
+          "shift": "白班",
+          "line": "A",
+          "actual": 940
+        },
+        {
+          "id": "R2",
+          "date": "2027-01-04",
+          "shift": "白班",
+          "line": "B",
+          "actual": 820
+        }
+      ],
+      "next": "page-2"
+    },
+    {
+      "page": "page-2",
+      "items": [
+        {
+          "id": "R2",
+          "date": "2027-01-04",
+          "shift": "白班",
+          "line": "B",
+          "actual": 820
+        },
+        {
+          "id": "R3",
+          "date": "2027-01-04",
+          "shift": "夜班",
+          "line": "A",
+          "actual": 840
+        },
+        {
+          "id": "R4",
+          "date": "2027-01-04",
+          "shift": "夜班",
+          "line": "B",
+          "actual": 800
+        }
+      ],
+      "next": null
+    }
+  ],
+  "failures": [
+    {
+      "status": 403,
+      "reason": "未授权"
+    },
+    {
+      "status": 429,
+      "reason": "调用频率过高"
+    }
+  ]
+}
+</script>
+<script src="common.js"></script>
+
+</body></html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="一套从需求确认、豆包工作操作、数据验算、预览修正到权限、刷新和交接的制造业跟做课。">
+<title>生产日报实战 · 行业 AI 解决方案库</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="book.css">
+</head>
+<body id="top" class="reader daily">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="index.html"><img src="mark.svg" width="35" height="35" alt="">行业 AI 解决方案库</a>
+  <nav id="menu" aria-label="主导航"><a href="index.html">产品介绍</a><a href="capabilities.html">行业洞悉</a><a href="cases.html">行业案例</a><a href="extensions.html">功能拓展</a></nav>
+  <button id="menuToggle" aria-label="切换导航" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main">
+<div class="book-head"><div class="wrap"><div class="eyebrow">制造业跟做课 · 青屿精工（虚构）</div><h1>用两张表做一份生产日报。</h1><p>从主管的一句话开始，参考官方教程整理数据、试做应用，再用异常样本验证它能不能交付。</p></div></div>
+  <div class="wrap reading"><aside class="contents"><nav aria-label="本页目录"><a href="#brief">确认需求</a><a href="#files">准备样表</a><a href="#input">新建任务</a><a href="#verify">复算数据</a><a href="#build">生成应用</a><a href="#test">预览与修正</a><a href="#release">权限与发布</a><a href="#refresh">更新与运维</a><a href="#finish">交接演练</a></nav></aside><article class="chapters"><p class="provenance"><b>练习说明</b>　<a href="#recording">查看操作顺序</a>。图解、访谈、指令和测试均为本站教学示例，未在客户租户运行。</p><section class="lesson-section" id="brief"><h2>先把“自动更新”问清楚</h2>
+<blockquote>“每早开会前，我想知道昨天做了多少、哪条线落后。能自动更新吗？”</blockquote>
+<p>先别答应实时同步。拿出一份旧日报，请主管指着数字讲一遍他会怎么做。下面是一份虚构访谈记录，你可以照这个顺序问。</p>
+<dl class="pairs"><div><dt>给谁看</dt><dd>一车间主管每天 08:30 例会看昨天的数据。低于目标的产线由班组长解释，系统不推测原因。</dd></div><div><dt>从哪来</dt><dd>数据员在 08:00 前提供班次明细和车间汇总。日指标以车间汇总为准，产线追溯看明细。</dd></div><div><dt>多久更新</dt><dd>首期由数据员手动导入昨日快照。08:15 前核对成功才显示已更新，未到数须标出旧日期，改用原表。</dd></div><div><dt>谁能动</dt><dd>主管只读，数据员可导入。未授权人员不得访问。首期不读 MES 生产系统、不发群消息、不回写。</dd></div></dl>
+<p>把这四点发给客户确认，约定通过什么测试才进入下一阶段。这里演示的是单车间练习，<a href="delivery.html#scope">下载调研提纲和范围确认单</a>。</p>
+<p class="checkpoint"><b>过关标准</b>能用一句话复述交付物、最晚可用时间和失败时的备用办法。</p>
+<details id="recording"><summary>先看日报练习怎么做</summary><div class="fold"><ol><li>下载两张虚构样表，在新任务中核对字段和行数。</li><li>确认班次明细和车间汇总各自的计算范围。</li><li>生成草稿，独立复算。用异常数据检验重复导入和失败恢复。</li><li>检查快照日期与访问权限，再决定是否申请在线读取。</li></ol><p><a href="howto.html#lesson-mfg">打开日报练习</a></p></div></details></section><section class="lesson-section" id="files"><h2>先看两张源表，再动手</h2>
+<p>下载后解压。保留原文件，再复制一份用于修改测试。打开 CSV 时选择 UTF-8。这里没有客户数据，也不需要把文件上传到本站。</p>
+<a class="download" href="practice/mfg-report.zip" download>下载虚构生产日报样表</a>
+<dl class="pairs"><div><dt>A · 班次明细</dt><dd><code>shift-line.csv</code>，4 行。日期、班次、产线合起来标记一条记录。还有计划、实际、良品、检验数和停机分钟。</dd></div><div><dt>B · 车间日汇总</dt><dd><code>daily-workshop.csv</code>，2 行。日期和车间合起来标记一条记录。另有计划、实际、良品、检验数、运行分钟和计划分钟。</dd></div></dl>
+<p><b>关键差别</b>　A 没有车间列。本例经模拟确认，A 全部属于车间一。多个车间必须补充映射。按日汇总 A 后再与 B 核对，不能把一条 B 拼到每行 A 后相加。</p>
+<details><summary>写一份字段约定</summary><div class="fold"><p>日期按工厂业务日，夜班归属由客户书面确认。数量按件，时长按分钟。唯一键不得为空或重复，良品不能超过检验数。空值保持未知，分母为零显示“待核”。原始值保留，展示时四舍五入到百分数小数点后两位。</p><p>另建导入批次、源文件、导入人、成功时间、状态、错误原因这些追溯字段。导入时间不代表源系统的最后更新时间。</p></div></details>
+<p class="checkpoint"><b>过关标准</b>能回答每张表一行代表什么，以及两表什么时候能对照。</p></section><section class="lesson-section" id="input"><h2>在豆包工作里新建任务</h2>
+<p>在电脑端打开 豆包工作（<a href="https://www.feishu.cn/content/article/7677519271848610746" target="_blank" rel="noopener noreferrer">官方操作说明</a>）。先确认练习身份和可用额度，点左上角「新工作任务」。本课可先在线下完成复算和方案设计，遇到付费或授权提示先停下核实。</p>
+<details><summary>看登录和新任务示意</summary><div class="fold"><div data-figure="doubao-login"></div></div></details>
+<h3>先练文件上传</h3><p>点输入框左下「＋」，分别选解压出的两份 CSV。看到两个文件名后再发指令。逐份确认文件名与内容相符。</p><div data-figure="doubao-upload"></div>
+<details><summary>已有授权测试表时，换用企业知识</summary><div class="fold"><p>仅在获准的测试空间建立两张表，命名为「A 当班」「B 日汇总」。用本次练习身份打开两张表，先确认能看见所有测试字段。再到豆包工作选择「企业知识」并指定这两张表的名称或授权链接。要求返回候选表和依据，逐一打开核对。无法读取就退回上传路线。</p>
+<p>若在飞书多维表格右上角选择「问问豆包」，打开的是另一条 Base 侧栏路线。可以 @ 引用资料，也可上传文件。<a href="https://www.feishu.cn/hc/zh-CN/articles/467386341615" target="_blank" rel="noopener noreferrer">飞书侧栏操作手册</a></p></div></details>
+<div class="promptstrip"><div><b>第一轮 · 只盘点资料</b><button class="copy" aria-live="polite">复制指令</button></div><pre>我要为车间主管做昨日生产日报。只看我提供的两张虚构表，列出文件名或授权链接、每行含义、行数、日期范围、字段、单位和唯一键。指出缺列、重复键、空值和无法对齐的日期。看不到的内容请明确写出。先给我候选清单，等待确认，不要搭建、外发或写入。</pre></div>
+<p class="checkpoint"><b>过关标准</b>A 只有 2027 年 1 月 4 日，B 有 1 月 4 日和 5 日。两表分别为 4 行和 2 行。</p></section><section class="lesson-section" id="verify"><h2>用一张纸，验算三个比例</h2>
+<p>选择 2027 年 1 月 4 日。先在 A 表按产线加总，A 线实际 1,780 件，B 线实际 1,620 件。两线计划各 1,900 件，B 线少了 280 件。为什么少，需要班组长查证。</p>
+<div class="promptstrip"><div><b>第二轮 · 确认公式和数据范围</b><button class="copy" aria-live="polite">复制指令</button></div><pre>确认用 A 查班次和产线，用 B 算车间日指标。A 本次均属车间一。按日期汇总 A 后与 B 交叉核对，绝不相加。达成率=实际÷计划，良率=良品÷检验数，稼动率=运行分钟÷计划分钟。先加总分子分母再算比例。空值和零分母标待核。请返回 1 月 4 日每项的算式、来源行和两表差异。1 月 5 日只有 B 时，明确写明细未提供。</pre></div>
+<form id="numbers" class="quiz" novalidate>
+ <h3>核对你算出的结果</h3><p>只填 1 月 4 日的数字，百分数保留两位小数。计算在本页完成。</p>
+ <div class="inputs"><label>实际产量（件）<input name="value0" inputmode="numeric" autocomplete="off" maxlength="10" required></label><label>达成率（%）<input name="value1" inputmode="decimal" autocomplete="off" maxlength="10" required></label><label>良率（%）<input name="value2" inputmode="decimal" autocomplete="off" maxlength="10" required></label><label>稼动率（%）<input name="value3" inputmode="decimal" autocomplete="off" maxlength="10" required></label></div>
+ <button class="next" type="submit">核对结果</button><p id="mathStatus" role="status"></p>
+</form>
+<details><summary>展开手算过程和交叉核对方法</summary><div class="fold"><dl class="pairs"><div><dt>产量</dt><dd>940 + 820 + 840 + 800 = 3,400 件，与 B 一致。</dd></div><div><dt>达成率</dt><dd>3,400 ÷ 3,800 = 89.47%。</dd></div><div><dt>良率</dt><dd>3,324 ÷ 3,400 = 97.76%。分母取检验数。</dd></div><div><dt>稼动率</dt><dd>884 ÷ 960 = 92.08%。只用 B 的时间字段。</dd></div></dl><p>明细停机合计 76 分钟，与 B 的计划分钟减运行分钟一致。实际项目还要让设备负责人确认统计范围。合计产量若是 6,800，检查是否把两张表又相加了。</p></div></details>
+<p class="checkpoint"><b>过关标准</b>件数必须精确，每个比例偏差不超过 0.01 个百分点。网络、权限和持久保存需要另验。</p></section><section class="lesson-section" id="build"><h2>先确认方案，再生成日报</h2>
+<p>让客户先确认四处内容。首屏按日期看昨日结果，班次页能追到来源行，异常页解释哪些值待核，数据状态页写明导入批次和最后成功时间。</p>
+<div class="promptstrip"><div><b>第三轮 · 请它先画清操作路径</b><button class="copy" aria-live="polite">复制指令</button></div><pre>先写一份生产日报搭建计划，沿用已确认的两表和公式。按日期筛选，展示车间日汇总、产线班次明细、异常和数据状态。给出字段映射、谁能操作、手工导入与覆盖规则、失败后恢复方法。主管只读，数据员可导入，只用虚构样本。列出当前环境不能实现的功能，等我确认。</pre></div>
+<h3>选一条路径继续</h3>
+<p><b>先做原型。</b> 在豆包工作输入框输入「/」查看技能，若有「应用生成」便选它。你的版本没有该技能时，保存计划，转入下面的独立路径。</p>
+<details id="fullapp"><summary>需要保存记录和分角色操作，如何转到妙搭？</summary><div class="fold"><p>打开 <a href="https://miaoda.feishu.cn" target="_blank" rel="noopener noreferrer">飞书妙搭</a>，新建测试应用，手动带入确认过的计划和虚构样表。在「生成开发计划」里选「完整应用」。仅需评审界面时可选「仅前端页面」，不能据此签收数据存储。</p>
+<div data-figure="miaoda-mode"></div><p>核对页面、数据结构、字段关系、服务端角色校验和导入逻辑。缺少的功能在计划阶段补齐。确认资源消耗和权限后才执行构建，已有豆包任务不会按本课假设自行迁移。</p><div data-figure="miaoda-plan"></div></div></details>
+<div class="promptstrip"><div><b>第四轮 · 在获准的测试环境构建</b><button class="copy" aria-live="polite">复制指令</button></div><pre>按已确认计划生成测试版。使用两份 CSV 快照，不连外部系统，禁止自动发布。按日期切换，点击车间日汇总能追到当日班次。无明细给出缺数提示。导入先校验，重复批次不新增记录，冲突需人工确认，失败保留上个有效批次。状态区显示来源、最近成功时间和覆盖日期。主管只读，数据员可导入。分别说明哪些功能可以操作、哪些只做了页面、哪些尚未验证。</pre></div>
+<p class="checkpoint"><b>过关标准</b>原型可以切换日期、查看明细和来源。权限只做了按钮隐藏时，记为未通过。</p></section><section class="lesson-section" id="test"><h2>预览后，故意试错</h2>
+<p>在预览里先选 1 月 4 日，再切到 5 日。应见车间实际 3,700 件，明细区显示“未提供”，不能沿用 4 日的数据。在妙搭的对话区提修改要求，再到预览区操作。</p><div data-figure="miaoda-edit"></div>
+<h3>准备一次失败测试</h3><p>每次都从新副本起步。把 B 表 1 月 4 日的计划改为 0，检查达成率是否显示待核、是否提示两表计划不符。另复制一行 A，检查重复键被标出且不计入。再将 B 的“实际”改成“实绩”，测试导入失败能否保住上次快照。</p>
+<div class="promptstrip"><div><b>第五轮 · 只修复一处问题</b><button class="copy" aria-live="polite">复制指令</button></div><pre>请复查选到 1 月 5 日后仍显示 1 月 4 日班次的情况。按日期和已确认的车间映射过滤明细，无记录时清空明细并提示未提供，保留 B 的日汇总。只改这段逻辑。用 4 日、5 日、再回到 4 日的顺序复测，输出实际观察和未验证项，不要改动其他指标。</pre></div>
+<p>这条修复指令只在问题出现时使用。换成你的具体操作、预期和实际现象。把前后截图、日期、版本号记在 <a href="delivery.html#poc">POC 验证表</a>。</p>
+<details><summary>妙搭里怎样查错？</summary><div class="fold"><p>在开发界面打开日志，按出错时间对照请求参数、返回值与数据库查询。先确认请求有没有到达，再核对字段类型和日期条件。只留脱敏错误码和批次，别把完整日志发到群里。</p><div data-figure="miaoda-logs"></div></div></details>
+<p class="checkpoint"><b>过关标准</b>四组 POC 用例全部核对。验证不通过先修正，再让客户确认范围和报价。</p></section><section class="lesson-section" id="release"><h2>换个账号，验证发布范围</h2>
+<p>先拿到 <a href="delivery.html#quote">范围与费用确认</a>、测试空间和发布批准。未获授权就停在计划和预览，记录限制。本节以妙搭完整应用为例，操作图为本站示意。</p>
+<ol><li>备份配置、有效快照和上一可用版本，记录管理员和恢复办法。测试版禁用写回、群发和定时任务。</li><li>打开右上角「发布」面板，先看「可用范围」。若企业内获得链接的人都能访问，范围就比本练习要求更宽。点「去修改」，限定在批准的测试人员内。不能收窄就停止。</li><li>由管理员复核后才可发布到获准的测试范围。复制访问地址，用主管、数据员和未授权测试身份分别打开。检查直接访问和操作权限，不能只在开发者预览里看。</li></ol>
+<div data-figure="miaoda-publish"></div>
+<dl class="pairs"><div><dt>主管</dt><dd>可按日期查看，无导入权限。尝试正常导入操作应被拒绝，源表不变。</dd></div><div><dt>数据员</dt><dd>可导入两份练习表。彻底关闭后重新打开，仍能查到同一批次。</dd></div><div><dt>范围外账号</dt><dd>打不开受限内容，不能看见一行数据。发现越权立即关闭访问并通知管理员。</dd></div></dl>
+<p>这是测试发布的操作说明。生产切换要等业务和 IT 验收签字，另走正式变更审批，再用正式入口复核可见范围。</p>
+<p class="checkpoint"><b>过关标准</b>三种身份都有操作记录，页面刷新和重新登录后数据一致。</p></section><section class="lesson-section" id="refresh"><h2>确认日报到底有没有更新</h2>
+<p><b>本次交付用手动快照。</b> 用副本把 B 表 1 月 5 日实际和检验数都改为 3,710，先刷新页面。未导入时还应是 3,700。标成新批次，数据员确认更正后重新导入，实际才应变为 3,710。再导入同一批次，确认不会多一行。练完恢复原文件。</p>
+<p class="note">例如，每 30 秒刷新页面，后台却每 30 分钟才取数一次，看到的仍可能是旧数据。两项频率仅供教学。未获得在线读取授权时只能用快照，实际调度下限需按产品和账号核验。</p>
+<div class="promptstrip"><div><b>第六轮 · 明确数据状态与恢复办法</b><button class="copy" aria-live="polite">复制指令</button></div><pre>只在测试版完善状态显示。区分手动快照、已授权在线读取、读取失败。用最后成功批次标记数据日期、成功时间、行数与来源。浏览器刷新不能改写成功时间。模拟一次缺列导入，失败时保留上批数据和时间，标记过期并提示负责人。不要启用在线连接、自动任务或消息发送。</pre></div>
+<details id="automation"><summary>选修 · 客户另行批准自动化后怎么做？</summary><div class="fold"><p>先评估 <a href="path.html#api">只读接口</a>、授权范围、调用成本、允许延迟和维护责任。没有稳定来源时继续人工导入。下列流程参考妙搭官方教程，自动任务需要单独配置。</p>
+<h3>创建，但先不开启</h3><p>在「自动化」里选择「创建自动化任务」。练习只设计读取测试表、输出核对摘要的任务，不发消息。确认开关关闭。</p><div data-figure="miaoda-automation"></div>
+<h3>核对时间</h3><p>在任务「详情」里查看「定时触发」。核实工厂时区、节假日和源表就绪时间。假设计划每天 08:00 运行，源表没准备好就不能按时产出新数据。</p><div data-figure="miaoda-schedule"></div>
+<h3>在安全范围内调试</h3><p>先移除外发和写入动作。在允许调试的沙箱中选择「调试」「发起调试」，查看触发与执行两个阶段，核对输入、输出、记录数和日期。失败时停止，不连续重试。</p><div data-figure="miaoda-debug"></div>
+<h3>上线后的检查</h3><p>官方教程说明，启用后的任务执行已发布版本的代码。另行批准后再启用。到「日志」检查开始时间、触发状态和执行状态，点「查看详情」。即便状态成功也要核对最新业务日期与源表数字。</p><div data-figure="miaoda-history"></div><p><a href="https://www.feishu.cn/content/article/7592171136612306139" target="_blank" rel="noopener noreferrer">飞书妙搭官方教程 · 自动化任务与日志</a></p></div></details>
+<p class="checkpoint"><b>过关标准</b>能分别指出业务日期、最近成功导入时间与页面刷新时间，能用副本实验证明更新来自哪里。</p></section><section class="lesson-section" id="finish"><h2>让客户自己跑一遍</h2>
+<p>请数据员独立导入，主管抽查昨日结果。再故意提供缺列文件，看管理员能否识别过期数据、恢复原批次并通知使用人。你只观察，不代操作。</p>
+<p>记录实测值、截图编号和复测责任人。未跑过的项目写“未测”。验收完成后移交资料和支持窗口，下一次晨会前回访。</p>
+<dl class="pairs"><div><dt>卡在权限</dt><dd>先检查测试身份和表级授权。<a href="field.html#access">查看排查次序</a></dd></div><div><dt>数字不对</dt><dd>退回到原始行和分母。<a href="field.html#numbers">核查公式与重复键</a></dd></div><div><dt>刷新没变化</dt><dd>检查批次、时间与来源。<a href="field.html#stale">处理数据中断</a></dd></div></dl></section><div class="continue"><p>下一步 · 把验证结果写进交付文件</p><a href="delivery.html#accept" class="primary">填写客户验收单</a></div></article></div>
+</main>
+<footer class="quiet"><div class="wrap"><a href="path.html#resources">FDE 实操与交付资料</a></div></footer>
+<script src="common.js"></script>
+<script src="course.js"></script><script src="verify.js"></script>
+</body></html>

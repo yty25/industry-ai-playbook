@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从客户访谈到验收和运维的九个阶段，提供一份可编辑工作簿和七份模板。">
+<title>客户交付与模板 · 行业 AI 解决方案库</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="book.css">
+</head>
+<body id="top" class="reader delivery">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="mast">
+ <div class="wrap mast-in">
+  <a class="brand" href="index.html"><img src="mark.svg" width="35" height="35" alt="">行业 AI 解决方案库</a>
+  <nav id="menu" aria-label="主导航"><a href="index.html">产品介绍</a><a href="capabilities.html">行业洞悉</a><a href="cases.html">行业案例</a><a href="extensions.html">功能拓展</a></nav>
+  <button id="menuToggle" aria-label="切换导航" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
+ </div>
+</header>
+<main id="main">
+<div class="book-head"><div class="wrap"><div class="eyebrow">客户交付手册 · 虚构项目示范</div><h1>把日报交给客户，怎么才算完成？</h1><p>沿用青屿精工的两张表，从第一次访谈到客户独立更新。每个阶段都留下一份能复核的记录。</p><a class="link head-link" href="#templates">查看交付模板</a></div></div>
+  <div class="wrap reading"><aside class="contents"><nav aria-label="本页目录"><a href="#meet">首次沟通</a><a href="#scope">需求澄清</a><a href="#inventory">数据与权限</a><a href="#poc">概念验证</a><a href="#effort">估算工作量</a><a href="#quote">报价与范围</a><a href="#deploy">配置部署</a><a href="#accept">客户验收</a><a href="#handover">培训售后</a><a href="#templates">下载模板</a></nav></aside><article class="chapters"><section class="lesson-section" id="meet"><h2>第一次沟通，拿到一份旧日报</h2>
+<p>请主管演示昨天怎样从文件里找出落后的产线。先问“拿到这个数字后要做什么”，再问“数字错了会影响谁”。记录当前耗时和错误次数，不知道就留空。</p>
+<blockquote>青屿精工的主管每天 08:30 召开例会。希望在会前看到昨日产量、达成率、良率和稼动率，找出落后产线并交给班组长解释。</blockquote>
+<p>约好下次由主管、数据员和 IT 一起参加。只接收虚构样表和字段说明。本例没有采集到真实节省时间或收益，不能把目标写成效果。</p>
+<p class="checkpoint"><b>过关标准</b>留下业务负责人、使用场景、一个样例和下一次验证时间。</p></section><section class="lesson-section" id="scope"><h2>澄清需求，写明第一期边界</h2>
+<p>把“自动出日报”拆成三件事。文件谁提供？数据谁更新？早会前由谁确认？客户若要求实时直连，先查看接口和审批条件。</p>
+<dl class="pairs"><div><dt>本期做</dt><dd>单车间、两张固定 CSV、手动导入、主管只读、数据员导入。按日筛选和班次追溯，异常时保留上批数据。</dd></div><div><dt>本期不做</dt><dd>MES 实时接口、自动群发、多车间、生产写回、自动原因判断和设备控制。</dd></div><div><dt>客户配合</dt><dd>提供字段定义、业务日划分、授权测试空间和复核人员。数据员 08:00 前交表，08:15 前核对，异常改用原表。</dd></div></dl>
+<div class="promptstrip"><div><b>会后确认文案</b><button class="copy" aria-live="polite" data-label="复制文案">复制文案</button></div><pre>今天确认的首期成果是一车间昨日生产日报。数据员每天手动导入两张表，主管在早会前核对。数据异常时保留上次成功结果并提示过期，改用人工原表。实时同步和群发另行评估。请确认上述范围、两张表各自的负责人，以及下次验证时间。</pre></div>
+<p><a href="#form-discovery">打开需求调研模板</a></p></section><section class="lesson-section" id="inventory"><h2>盘点数据和权限</h2>
+<p>一张表填一份清册，记录来源负责人、业务日期、唯一键、字段单位、保留期限和批准用途。给每个身份列出“可以做”和“必须被拒绝”的动作。</p>
+<dl class="pairs"><div><dt>A 班次表</dt><dd>班组数据员维护。按日期、班次和产线去重。本课假设只有一车间，扩到第二车间前必须补映射。</dd></div><div><dt>B 日汇总</dt><dd>主管确认日指标，以日期和车间为键。若对不上明细，暂缓出报，交数据负责人核对。</dd></div><div><dt>测试权限</dt><dd>数据员只在指定范围内导入，主管只读，范围外用户全部拒绝。管理员管发布与恢复，和日常使用角色分开。</dd></div></dl>
+<p>无法取得测试空间时先用虚构文件做计算验证，记录权限和持久化未测。不要索要个人密码或把密钥贴进提示词。<a href="#form-inventory">打开清册</a></p></section><section class="lesson-section" id="poc"><h2>用四组测试决定是否继续</h2>
+<p>两份固定导出能否支撑早会？用概念验证（POC）来回答。先按<a href="daily.html#input">日报主课</a>建立测试版。把下面的预期告诉客户，再用客户认可的样本和版本逐条对照。</p>
+<dl class="pairs"><div><dt>P1 · 对账</dt><dd>选择 1 月 4 日。A 的 4 行与 B 的 1 行均为计划 3,800、实际 3,400 件。合计不翻倍。</dd></div><div><dt>P2 · 公式</dt><dd>达成率 89.47%、良率 97.76%、稼动率 92.08%。件数精确，百分比偏差各不超过 0.01 个百分点。</dd></div><div><dt>P3 · 缺明细</dt><dd>切到 1 月 5 日，B 显示实际 3,700 件，A 提示未提供。切回 4 日恢复 4 行。</dd></div><div><dt>P4 · 坏数据</dt><dd>分别把计划改成 0、复制 A 的一条记录。零分母标待核，重复键被拦下，不重复计数。</dd></div></dl>
+<p><b>决定</b>　四组都通过，客户认可快照方案，才进入估工。发现日口径不一致就先签字段说明。客户坚持实时且无可用接口时，转可行性评估或暂停。</p>
+<p><a href="#form-poc">记录 POC 结果</a>。本页只列预期值，实测栏由学员填写。</p></section><section class="lesson-section" id="effort"><h2>把工作量拆到可核对</h2>
+<p>以下按轻量应用 L1 估算。假定已有合适的许可、可用的测试空间、稳定的文件格式和一轮集中修改。这里的人日是投入量，审批等待时间需另排。</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="工作量拆分"><table><thead><tr><th>工作项</th><th>估算依据与产物</th><th>人日</th></tr></thead><tbody>
+<tr><td>需求与口径</td><td>一次访谈，确认三项指标和一份范围单</td><td>0.5</td></tr><tr><td>数据整理</td><td>两份固定源表，完成映射和校验规则</td><td>1</td></tr><tr><td>日报原型</td><td>日汇总、明细、异常和状态，复用已确认的试做方案</td><td>1.5</td></tr><tr><td>权限与配置</td><td>两个业务角色，一个测试空间及受限发布配置</td><td>1</td></tr><tr><td>验证与修正</td><td>八项验收和一次集中修正复测</td><td>1</td></tr><tr><td>培训交接</td><td>一次演练、手册和交接记录</td><td>0.5</td></tr>
+</tbody><tfoot><tr><th>合计</th><td>同一份原型不重复收费</td><th>5.5</th></tr></tfoot></table></div>
+<p>本例假设前期试做投入计入这 5.5 人日，实际项目要在试做前约定计费方式。多一份数据源或增加自动同步，都要重新拆任务。<a href="#form-plan">打开工作量模板</a></p></section><section class="lesson-section" id="quote"><h2>让客户看懂报价里含什么</h2>
+<p class="equation"><strong>5.5 人日 × 2,000 元 = 11,000 元</strong>虚构教学测算，仅为未税实施费。单价不代表市价，也不构成报价承诺。</p>
+<dl class="pairs"><div><dt>实施费</dt><dd>包含上表六项工作、一次集中修改和一次培训。验收以签字范围为准。</dd></div><div><dt>许可与资源</dt><dd>飞书账号、妙搭、AI 用量和托管额度，由客户管理员向供应方核实。金额待定，不能当作零。</dd></div><div><dt>另行约定</dt><dd>税费、差旅、持续运维、额外修改和新接口另列。正式文件需写明有效期、付款节点与超支审批人。</dd></div></dl>
+<p><b>客户提出每 5 分钟刷新怎么办？</b> 把新增要求登记为变更。确认源头何时更新、只读接口、频率限制、监控和失败恢复。评估新增费用与工期，双方书面确认前保持手工方案。</p><p><a href="#form-quote">打开报价与范围模板</a>　<a download href="templates/delivery.xlsx">下载可改价工作簿</a></p></section><section class="lesson-section" id="deploy"><h2>先部署到获准的测试范围</h2>
+<ol><li>收齐范围单、审批记录和测试身份。记录配置版本、数据批次、旧流程入口与恢复负责人。</li><li>按<a href="daily.html#build">已确认计划</a>配置页面、导入规则和角色。只用虚构数据。保留旧流程，关闭外发和自动写入。</li><li>在<a href="daily.html#release">发布面板</a>核对访问范围，管理员确认后提供受限测试地址。由普通账号测试保存、读取、权限拒绝和恢复。</li><li>约定切换窗口与中止条件。权限越界、数据错报或无法恢复时停止切换，撤销测试访问并回到原表。</li></ol>
+<p class="checkpoint"><b>过关标准</b>拿到受限测试地址、版本记录、角色验证记录和可执行的恢复方案。</p></section><section class="lesson-section" id="accept"><h2>让业务和 IT 分别验收</h2>
+<p>客户验收（UAT）从实际批准的测试入口开始。先在候选版本上重跑 <a href="#poc">P1 至 P4</a>，再完成下面四项。每项写清测试人、时间、版本、实际值和脱敏证据编号。</p>
+<dl class="pairs"><div><dt>U1 · 访问边界</dt><dd>主管可看不可导入，数据员可导入。未授权账号看不到内容。三次权限测试都符合预期。</dd></div><div><dt>U2 · 保存与重放</dt><dd>同一批次连续导入两次，重新登录后仍是 4 行明细、2 行汇总。1 月 4 日实际仍为 3,400 件。</dd></div><div><dt>U3 · 导入失败</dt><dd>把“实际”列改名再导入。显示失败和过期提示，保留上次成功数据与时间，不把刷新当更新。</dd></div><div><dt>U4 · 恢复与移交</dt><dd>管理员独立恢复原批次，数据员重新导入，主管复算。三人都能说出故障上报人与备用入口。</dd></div></dl>
+<details><summary>怎样记录一个未通过项？</summary><div class="fold"><p>以虚构的 U3 失败记录为例。导入缺列副本后页面仍显示“已更新”。影响是主管可能使用错误日报。保留上个正确批次，退回人工表。实施方修正后用相同副本重新测试，再补测正常导入，记录修复版本与两次证据。客户复核前保持未通过。</p></div></details>
+<p><b>签收条件</b>　8 项全部通过，越权、错报、丢数或无法恢复等严重问题全部关闭。普通遗留项逐条约定负责人和期限。业务确认数字和操作，IT 确认权限和恢复。未测项不计通过。</p><p>签字后另走生产变更审批。获批后按约定窗口切换，立即核对正式入口、访问范围、最新批次和三项比例。出现严重问题就回退，记录已发生的变更和需补录的数据。<a href="#form-acceptance">打开验收模板</a></p></section><section class="lesson-section" id="handover"><h2>培训、移交和首次回访</h2>
+<dl class="pairs"><div><dt>现场演练</dt><dd>让数据员从零导入，主管独立复算异常日，管理员演示停止访问与恢复。记录未通过的动作，约好补训时间。</dd></div><div><dt>交接当日</dt><dd>移交应用所有权、操作手册、字段字典、版本号、恢复入口与工单渠道。回收临时权限，按约定清理样本。</dd></div><div><dt>下一次早会</dt><dd>08:15 核对业务日期、两表行数与成功批次。缺数时说明时间和影响，明确由谁把原表交给主管。</dd></div><div><dt>后续支持</dt><dd>约定支持时段、负责人、响应目标及复盘时间。响应和修复时限分开写，持续支持按另签范围执行。</dd></div></dl>
+<p class="checkpoint"><b>过关标准</b>客户离开实施人员后，仍能完成一次更新、一次核对和一次失败恢复。</p></section><section class="lesson-section" id="templates"><h2>带走这套交付材料</h2>
+<p>一键下载包含 7 份 UTF-8 文本模板和 1 份可编辑 Excel 工作簿。工作簿分估工报价、验证与验收、签批与交接三页。黄色区域可填，真实结果、签名和证据需自行记录。</p>
+<div class="actions"><a download class="primary" href="templates/delivery-kit.zip">下载全套模板</a><a download href="templates/delivery.xlsx">只下载工作簿</a></div><p class="fine">也可以展开单份模板，复制到你们的工作文档中。</p><details class="blank" id="form-discovery"><summary>需求调研与会议纪要模板</summary><div class="fold promptstrip"><div><a download="discovery.txt" href="templates/discovery.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>客户与项目［　］　会议日期［　］　记录人［　］
+业务负责人［　］　数据负责人［　］　IT 审批人［　］
+客户原话［　］　要支持的决定［　］　谁在什么时间使用［　］
+请演示上一次工作，从收到文件到最终确认。现有步骤［　］
+现有耗时或误差［　］　如何测得［　］　目标与期限［　］
+最终交付物［　］　不做什么［　］　失败时的原办法［　］
+示例问题
+1. 昨日是自然日还是生产日？跨夜班如何归属？
+2. 哪张表是日汇总的依据？两表不一致时谁有最终决定权？
+3. 资料最晚何时到？缺数据是否允许沿用上次结果，如何提示？
+4. 什么现象算通过？谁实际验收，谁批准切换？
+待确认事项［问题／负责人／截止日］
+可提供的虚构样本［　］　下一次演示时间［　］
+业务方确认［姓名及日期］　实施方确认［姓名及日期］</pre></div></details>
+<details class="blank" id="form-inventory"><summary>数据与权限清册模板</summary><div class="fold promptstrip"><div><a download="inventory.txt" href="templates/inventory.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　测试空间［　］　保管人［　］
+每个数据源各填一份，禁止在清册中放凭证和敏感记录。
+来源名称与授权依据［　］　所有人［　］　允许用途［　］
+一行代表什么［　］　唯一键［　］　时区与业务日期［　］
+字段／类型／单位／空值规则［　］　异常处理及确认人［　］
+指标／分子／分母／汇总粒度／容差［　］
+更新方式与最晚就绪时间［　］　最后成功批次［　］
+数据分类［　］　脱敏措施［　］　保留期限及清理人［　］
+按角色填写下列权限，没批准的动作保持关闭。
+角色［　］　使用身份［　］　允许的表、行和列［　］
+查看［　］　导入［　］　对外分享［　］　自动写入［　］
+正向测试［　］　拒绝测试［　］　审批单编号和有效期［　］
+回收权限的时间与责任人［　］　缺口及替代路线［　］</pre></div></details>
+<details class="blank" id="form-plan"><summary>方案与工作量拆分模板</summary><div class="fold promptstrip"><div><a download="plan.txt" href="templates/plan.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　版本［　］　范围基线［　］
+业务问题及可测目标［　］　首选工具与理由［　］
+替代方案与切换条件［　］　需要客户提供的资料与授权［　］
+流程［数据来源／处理规则／输出／人工复核／恢复办法］
+按工作项逐行填写　交付物｜数量与单位｜单项人日｜合计人日｜责任人｜前置条件｜完成依据
+需求与口径［　］
+数据整理［　］
+原型制作［　］
+权限与配置［　］
+验证与修正［　］
+培训交接［　］
+人日合计［　］　参与人数［　］　等待审批与准备时间［　］
+已完成的试做是否计费或抵扣［　］
+高风险假设［　］　触发重新评估的条件［　］
+客户依赖到位时间［　］　试点日期［　］　退出条件［　］</pre></div></details>
+<details class="blank" id="form-quote"><summary>报价与范围确认模板</summary><div class="fold promptstrip"><div><a download="quote.txt" href="templates/quote.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　方案版本［　］　报价日期与有效期［　］
+交付清单［　］　用户和角色数［　］　数据源数［　］
+包含的培训、修改轮次及支持窗口［　］
+明确不含［　］　客户须提供［　］　验收用例及阈值［　］
+实施费［　］人日 × ［　］元/人日 ＝ ［　］元（含税／未税）
+许可及账号［供应商／数量／周期／报价依据／待核金额］
+AI 额度和托管［计量单位／预估量／费用／上限审批人］
+运维与额外服务［覆盖时段／响应与恢复目标／单价］
+税费、差旅和其他［　］　未核项目逐项列明，不按零计入总价。
+付款条件与里程碑［　］　延期和暂停条件［　］
+范围变更须书面记录新增工作、风险、人日、费用和工期并获双方确认后执行。
+客户授权代表［　］　实施方［　］　日期［　］</pre></div></details>
+<details class="blank" id="form-poc"><summary>概念验证记录模板</summary><div class="fold promptstrip"><div><a download="poc.txt" href="templates/poc.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　待验证的假设［　］　版本和测试日期［　］
+材料与样本批次［　］　允许的操作［　］　禁止的操作［　］
+以下是虚构生产日报用例，可替换为本项目的预期值。
+
+P1  对账
+预期　选择 1 月 4 日。A 的 4 行与 B 的 1 行均为计划 3,800、实际 3,400 件。合计不翻倍。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P2  公式
+预期　达成率 89.47%、良率 97.76%、稼动率 92.08%。件数精确，百分比偏差各不超过 0.01 个百分点。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P3  缺明细
+预期　切到 1 月 5 日，B 显示实际 3,700 件，A 提示未提供。切回 4 日恢复 4 行。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P4  坏数据
+预期　分别把计划改成 0、复制 A 的一条记录。零分母标待核，重复键被拦下，不重复计数。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+已验证能力［　］　未验证能力［　］　风险与责任人［　］
+决定［继续／补测／缩小范围／停止］　业务确认［　］</pre></div></details>
+<details class="blank" id="form-acceptance"><summary>客户验收与缺陷复测模板</summary><div class="fold promptstrip"><div><a download="acceptance.txt" href="templates/acceptance.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　验收范围和版本［　］　环境［　］
+批次［　］　测试身份［　］　日期［　］
+示例验收项可按签字范围替换。所有实际结果必须现场记录。
+
+P1  对账
+预期　选择 1 月 4 日。A 的 4 行与 B 的 1 行均为计划 3,800、实际 3,400 件。合计不翻倍。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P2  公式
+预期　达成率 89.47%、良率 97.76%、稼动率 92.08%。件数精确，百分比偏差各不超过 0.01 个百分点。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P3  缺明细
+预期　切到 1 月 5 日，B 显示实际 3,700 件，A 提示未提供。切回 4 日恢复 4 行。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+P4  坏数据
+预期　分别把计划改成 0、复制 A 的一条记录。零分母标待核，重复键被拦下，不重复计数。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+U1  访问边界
+预期　主管可看不可导入，数据员可导入。未授权账号看不到内容。三次权限测试都符合预期。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+U2  保存与重放
+预期　同一批次连续导入两次，重新登录后仍是 4 行明细、2 行汇总。1 月 4 日实际仍为 3,400 件。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+U3  导入失败
+预期　把“实际”列改名再导入。显示失败和过期提示，保留上次成功数据与时间，不把刷新当更新。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+U4  恢复与移交
+预期　管理员独立恢复原批次，数据员重新导入，主管复算。三人都能说出故障上报人与备用入口。
+实测［　］　证据编号［　］　执行人／日期［　］
+状态［未测／通过／失败］　缺陷编号与复测［　］
+
+缺陷记录［编号／严重度／复现步骤／实际与预期／影响／临时措施／负责人／期限／复测证据］
+8 项通过［　］　严重缺陷清零［　］　普通遗留项的负责人和期限［　］
+业务签批［　］　IT 签批［　］　结论［通过／整改后复验］
+正式切换审批编号［　］　窗口和回退负责人［　］</pre></div></details>
+<details class="blank" id="form-handover"><summary>发布、培训与运维交接模板</summary><div class="fold promptstrip"><div><a download="handover.txt" href="templates/handover.txt">下载 TXT</a><button class="copy" data-label="复制模板" aria-live="polite">复制模板</button></div><pre>项目［　］　版本与变更单［　］　审批人与发布窗口［　］
+入口与可用范围［　］　应用所有者及备份管理员［　］
+字段字典、配置、操作手册和证据保存位置［　］
+备份批次与恢复入口［　］　停用触发条件［　］
+切回旧流程的动作和执行人［　］　恢复演练及复验结果［　］
+导入与核数人［　］　检查频率和最晚成功时间［　］
+过期提示［　］　异常通知对象与备用方式［　］
+故障工单［影响／发生时间／版本／批次／脱敏错误码／处理人／恢复与复盘］
+培训任务［数据员导入／主管复核／管理员独立恢复］
+实操记录与未通过项［　］　补训安排［　］
+支持起止与渠道［　］　响应目标［　］　不包含的服务［　］
+临时访问回收［　］　测试数据清理［　］　下次回访［　］
+交接双方签字与日期［　］</pre></div></details></section></article></div>
+</main>
+<footer class="quiet"><div class="wrap"><a href="path.html#resources">FDE 实操与交付资料</a></div></footer>
+<script src="common.js"></script>
+
+</body></html>
