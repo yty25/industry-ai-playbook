@@ -1,0 +1,38 @@
+name: Deploy audited public site
+on:
+  push:
+    branches: [main]
+    paths:
+      - industry-ai-playbook-public-v10.zip
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Verify and unpack audited snapshot
+        run: |
+          echo "ba4fadfc35ce966914cff368a8e6d3fd46e6598c6a087931320562fa21bc1d7b  industry-ai-playbook-public-v10.zip" | sha256sum -c -
+          mkdir site
+          unzip -q industry-ai-playbook-public-v10.zip -d site
+          test "$(find site -type f | wc -l)" -eq 80
+          test -f site/index.html
+          test -f site/extensions.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
