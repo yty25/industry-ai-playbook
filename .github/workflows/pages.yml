@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
     paths:
-      - industry-ai-playbook-public-v15-r1.zip
+      - industry-ai-playbook-public-v16.zip
       - .github/workflows/pages.yml
   workflow_dispatch:
 permissions:
@@ -24,10 +24,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Verify and unpack audited snapshot
         run: |
-          echo "5a7e1c7964a7d752ef2c32eb978dcc8a174fba320ffca67c17a38deedbb4ffcb  industry-ai-playbook-public-v15-r1.zip" | sha256sum -c -
+          echo "b495618041e530162545d14d8bb2e6fb9dea5f2f8b38bc94585bee530ed2bed5  industry-ai-playbook-public-v16.zip" | sha256sum -c -
           mkdir site
-          unzip -q industry-ai-playbook-public-v15-r1.zip -d site
-          test "$(find site -type f | wc -l)" -eq 135
+          unzip -q industry-ai-playbook-public-v16.zip -d site
+          test "$(find site -type f | wc -l)" -eq 139
           test -f site/index.html
           test -f site/extensions.html
           test -f site/scripts.html
